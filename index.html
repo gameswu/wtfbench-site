@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WTFBench: an absolute-score benchmark for complete world modeling reports. Four model runs: DeepSeek Flash, GPT 6.1 Sol, Opus 5.5, and Gemini 4 Carbon. Absolute weighted multi-dimensional scores.">
+  <title>WTFBench · Absolute report scoring</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23171916'/%3E%3Cpath d='M14 20h9l6 22 7-15h7l-11 24h-7z' fill='%23f3f0e8'/%3E%3Ccircle cx='49' cy='18' r='5' fill='%23c84b31'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/overview" aria-label="WTFBench overview">
+        <span class="brand-mark" aria-hidden="true"><span>W</span><i></i></span>
+        <span class="brand-copy">
+          <strong>WTFBench</strong>
+        </span>
+      </a>
+
+      <div class="sidebar-rule"></div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-kicker">Benchmark</span>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#/overview" data-nav="overview"><span class="nav-index">01</span>Overview</a>
+          <a href="#/batch" data-nav="batch"><span class="nav-index">02</span>Batch results</a>
+          <a href="#/tasks" data-nav="tasks"><span class="nav-index">03</span>Task catalog</a>
+          <a href="#/evidence" data-nav="evidence"><span class="nav-index">04</span>Report evidence</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-block">
+        <span class="sidebar-kicker">Reference</span>
+        <nav class="nav" aria-label="Reference navigation">
+          <a href="#/rubric" data-nav="rubric"><span class="nav-index">05</span>Rubric</a>
+          <a href="#/methodology" data-nav="methodology"><span class="nav-index">06</span>Methodology</a>
+          <a href="#/limitations" data-nav="limitations"><span class="nav-index">07</span>Limitations</a>
+          <a href="#/data" data-nav="data"><span class="nav-index">08</span>Data &amp; downloads</a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="page-frame">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" aria-label="Open navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="crumbs" id="crumbs">Overview</div>
+        <div class="topbar-right">
+          <a class="top-link" href="#/data">Data</a>
+        </div>
+      </header>
+
+      <main id="view" tabindex="-1">
+        <div class="loading-state">
+          <div class="loading-mark"></div>
+          <p>Loading benchmark evidence…</p>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <div class="mobile-scrim" id="mobile-scrim" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">This site needs JavaScript to render the evidence views.</div></noscript>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

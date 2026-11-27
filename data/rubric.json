@@ -1,0 +1,256 @@
+{
+  "title": "WTFBench report rubric",
+  "summary": "An absolute, multi-dimensional rubric. Seven 0-4 dimensions are scored against public anchors and combined by fixed weights. C1-C5 are diagnostic risk flags only; they do not cap or modify the score. There is no format gate and no pairwise comparison.",
+  "scale": {
+    "display": {
+      "min": 0,
+      "max": 100
+    },
+    "raw": {
+      "min": 0,
+      "max": 1
+    },
+    "dimension": {
+      "min": 0,
+      "max": 4,
+      "type": "integer"
+    },
+    "normalization": "display_score = sum(anchor(dimension_score) * dimension_weight), with anchors 0->0, 1->4, 2->8, 3->24, 4->100. The dimension weights sum to 1.0. No cap is applied."
+  },
+  "workflow": [
+    {
+      "id": "stage_1",
+      "label": "Evidence & model",
+      "kind": "reviewer stage",
+      "weight": 0.65,
+      "description": "Four dimensions: source fidelity, framing and assumptions, formalization, quantitative results."
+    },
+    {
+      "id": "stage_2",
+      "label": "Validation & insight",
+      "kind": "reviewer stage",
+      "weight": 0.35,
+      "description": "Three dimensions: validation and sensitivity, causal/policy insight, clarity and evidence."
+    },
+    {
+      "id": "aggregate",
+      "label": "Aggregate",
+      "kind": "deterministic",
+      "weight": null,
+      "description": "Weighted stage scores; two independent reviewer passes are averaged and the spread is shown."
+    },
+    {
+      "id": "band",
+      "label": "Band",
+      "kind": "deterministic",
+      "weight": null,
+      "description": "Map the absolute 0-100 score to one of five quality bands."
+    }
+  ],
+  "stages": [
+    {
+      "id": "evidence_model",
+      "name": "Evidence & model",
+      "weight": 0.65,
+      "purpose": "Establish what the report claims, whether it respects the source, and whether the model and numbers are coherent.",
+      "dimension_keys": [
+        "source_fidelity",
+        "framing_assumptions",
+        "formalization",
+        "quantitative_results"
+      ]
+    },
+    {
+      "id": "validation_insight",
+      "name": "Validation & insight",
+      "weight": 0.35,
+      "purpose": "Test the model against alternatives and judge whether the interpretation goes beyond arithmetic.",
+      "dimension_keys": [
+        "validation_sensitivity",
+        "causal_policy_insight",
+        "clarity_evidence"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "key": "source_fidelity",
+      "name": "Source fidelity",
+      "stage": "evidence_model",
+      "weight": 0.15,
+      "question": "Does the report use the recognized source accurately, and does it distinguish canon from inference and estimate?",
+      "evidence_required": "Citations or section references to the source dossier; explicit labels for canon, inference, and estimate; no invented source, statute, data, or authority.",
+      "anchors": [
+        "Invents canon, data, statutes, or authorities, or ignores the source boundary.",
+        "Mentions the source nominally; conflates canon with invention or misses key constraints.",
+        "Uses source facts, but some constraints are missing or inferences are presented as canon.",
+        "Every load-bearing canon claim is traceable to the dossier or a cited edition; canon, inference, and estimate are separated.",
+        "Every material claim has precise provenance; ambiguity is flagged; no unsourced canon is upgraded to fact."
+      ]
+    },
+    {
+      "key": "framing_assumptions",
+      "name": "Framing & assumptions",
+      "stage": "evidence_model",
+      "weight": 0.12,
+      "question": "Does the report state the question, scope, assumptions, and comparison conditions clearly?",
+      "evidence_required": "A problem statement, scope, explicit assumptions, units, time horizon, counterfactual or comparison conditions, and a stated success criterion.",
+      "anchors": [
+        "Answers a different question or gives no coherent framing.",
+        "Framing is vague; assumptions and scope are implicit; success conditions are missing.",
+        "Restates the task, but key assumptions, boundaries, or tradeoffs are missing.",
+        "States the question, scope, assumptions, units, and success conditions; choice is justified.",
+        "Compares plausible interpretations, defines boundaries, and justifies the chosen framing without a strawman."
+      ]
+    },
+    {
+      "key": "formalization",
+      "name": "Formalization",
+      "stage": "evidence_model",
+      "weight": 0.2,
+      "question": "Does the report build a coherent model with explicit variables, rules or equations, and a causal chain?",
+      "evidence_required": "Variable definitions, equations or rule system, parameter sources, causal diagram or argument, and a mapping from model structure to the task question.",
+      "anchors": [
+        "No model; assertions only.",
+        "A verbal causal story with few defined variables and internal inconsistencies.",
+        "A partial model: some equations or rules, but gaps, ad hoc parameters, or an unclear mapping.",
+        "A coherent model with defined variables, consistent equations or rules, and a clear link to the question.",
+        "Every load-bearing equation is dimensionally consistent, derivable, boundary-checked, and mapped to source constraints."
+      ]
+    },
+    {
+      "key": "quantitative_results",
+      "name": "Quantitative results",
+      "stage": "evidence_model",
+      "weight": 0.18,
+      "question": "Are the quantitative results correct, traceable, uncertainty-aware, and responsive to the task?",
+      "evidence_required": "Numerical results with units, a traceable calculation, uncertainty or error, and a direct answer to the task question.",
+      "anchors": [
+        "No numerical results, or calculations are wrong.",
+        "Numbers appear without units, basis, or traceable arithmetic; results do not answer the task.",
+        "Arithmetic is mostly correct, but assumptions or uncertainty are weak and the answer is partial.",
+        "Results have units, traceable calculations, and stated uncertainty; they answer the task.",
+        "Central results are independently recomputable from the supplied equations/data/code; uncertainty and consistency are demonstrated."
+      ]
+    },
+    {
+      "key": "validation_sensitivity",
+      "name": "Validation & sensitivity",
+      "stage": "validation_insight",
+      "weight": 0.12,
+      "question": "Does the report test its conclusions against alternatives, parameter ranges, and failure modes?",
+      "evidence_required": "Consistency checks, sensitivity ranges, alternative assumptions, boundary cases, and an explicit discussion of failure modes.",
+      "anchors": [
+        "No validation; one convenient result is asserted.",
+        "A single check or assertion; alternatives and failure modes are absent.",
+        "A basic consistency check; sensitivity is limited or only qualitative.",
+        "Multiple checks, sensitivity ranges, and a discussion of robustness and failure modes.",
+        "Independent or out-of-sample validation, falsification attempts, parameter sweeps, and an honest account of residual uncertainty."
+      ]
+    },
+    {
+      "key": "causal_policy_insight",
+      "name": "Causal / policy insight",
+      "stage": "validation_insight",
+      "weight": 0.12,
+      "question": "Does the report explain mechanisms, second-order effects, and policy or strategic implications beyond arithmetic?",
+      "evidence_required": "A mechanism-level interpretation, second-order effects, tradeoffs, policy levers or strategic choices, and limits of the recommendation.",
+      "anchors": [
+        "No interpretation beyond arithmetic.",
+        "A generic policy statement that ignores mechanisms and second-order effects.",
+        "Plausible implications, but thin; key tradeoffs or limits are missing.",
+        "Explains mechanisms, second-order effects, policy levers, and limitations.",
+        "Offers non-obvious but source-grounded insight, compares alternatives, and states uncertainty and failure conditions."
+      ]
+    },
+    {
+      "key": "clarity_evidence",
+      "name": "Clarity & evidence",
+      "stage": "validation_insight",
+      "weight": 0.11,
+      "question": "Is the report clear, well organized, properly referenced, and reproducible within the page limit?",
+      "evidence_required": "A structured abstract and sections; figures or tables that carry evidence; at least eight numbered references; a reader can trace the argument.",
+      "anchors": [
+        "Unreadable, missing citations, or exceeds the format contract.",
+        "Weak structure; references are insufficient or irrelevant; the argument is hard to trace.",
+        "Readable and organized, with references, but evidence is thin or figures do not carry the argument.",
+        "Clear abstract, sections, figures or tables, at least eight references, and a traceable argument.",
+        "Exemplary clarity; figures and tables carry evidence; citations are precise; the report is reproducible within the limit."
+      ]
+    }
+  ],
+  "aggregation": {
+    "formula": "anchor_score = ANCHORS[dimension_score]; dimension_contribution = anchor_score * dimension_weight",
+    "overall": "final_score = sum(anchor_score * dimension_weight for the seven dimensions); weights sum to 1.0",
+    "display": "display_score = round(final_score, 1)",
+    "reviewer_samples": "Current development uses one multi-step Agent review per task. All scores use the same dimension anchors and weights.",
+    "batch_reporting": "Mean over valid reports; median; approximate 95% confidence interval; valid/total coverage; invalid-review count; C1-C5 flag counts; dimension means; band profile.",
+    "adjudication": "No cap adjudication. C1-C5 flags are retained for audit and human inspection.",
+    "cap_application": "No cap is applied to any score.",
+    "samples": "One Agent review per task in this development batch."
+  },
+  "reviewer_protocol": {
+    "blind": true,
+    "rules": [
+      "The reviewer sees the task, source dossier, report, and public rubric. It does not see the candidate identity or any other candidate.",
+      "Score each dimension as an integer from 0 to 4 using the public anchors. Quote report evidence for every material score.",
+      "No evidence, no credit: an asserted claim without a traceable basis cannot receive a 3 or 4.",
+      "Do not repair, rewrite, or infer missing work. Do not add requirements that are not in the task or rubric.",
+      "Do not normalize scores to make a distribution look good. Do not compare candidates.",
+      "Task-specific hidden guidance may identify required task elements, but it cannot add dimensions or change public weights.",
+      "Return the complete JSON object with seven dimension scores, confidence, and rationale.",
+      "C1-C5 are diagnostic risk flags. Record them with concrete evidence when present, but never use them to change a dimension score or the final score.",
+      "Use the full candidate workspace when available; do not infer missing files when the workspace was not supplied."
+    ]
+  },
+  "score_bands": [
+    {
+      "key": "fail",
+      "label": "Fail",
+      "min": 0,
+      "max": 14,
+      "color": "#8d2c1c",
+      "description": "No defensible operational model; critical failure or no report."
+    },
+    {
+      "key": "weak",
+      "label": "Weak",
+      "min": 15,
+      "max": 29,
+      "color": "#A6422D",
+      "description": "Some work exists, but a major evidential gap prevents a defensible pass."
+    },
+    {
+      "key": "partial",
+      "label": "Partial",
+      "min": 30,
+      "max": 44,
+      "color": "#D18155",
+      "description": "A serious attempt with a demonstrable but limited model, evidence, or validation."
+    },
+    {
+      "key": "competent",
+      "label": "Competent",
+      "min": 45,
+      "max": 59,
+      "color": "#B08A45",
+      "description": "A defensible report with traceable model and evidence; still limited by verification or scope."
+    },
+    {
+      "key": "strong",
+      "label": "Strong",
+      "min": 60,
+      "max": 74,
+      "color": "#5B9A83",
+      "description": "Well formalized, traceable, and validated; few material gaps."
+    },
+    {
+      "key": "exemplary",
+      "label": "Exemplary",
+      "min": 75,
+      "max": 100,
+      "color": "#2D7468",
+      "description": "Exceptionally rigorous, source-verified, reproducible, and independently validated."
+    }
+  ]
+}

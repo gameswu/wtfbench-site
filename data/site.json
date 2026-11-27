@@ -1,0 +1,43 @@
+{
+  "name": "WTFBench",
+  "mock": false,
+  "tagline": "Absolute report scores. No pairwise bracket.",
+  "description": "A benchmark for complete modeling reports on recognized fictional worlds, scored by an Agent reviewer on an absolute 0-100 rubric. No pairwise comparison.",
+  "taskCount": 50,
+  "families": {
+    "A": "A · Physical & Quantitative",
+    "B": "B · Rule & Source Reasoning",
+    "C": "C · Strategy & Political Economy",
+    "D": "D · Institutions & Policy"
+  },
+  "limits": {
+    "reportPages": 20,
+    "references": 8,
+    "language": "English"
+  },
+  "notice": "Five model runs on 50 tasks. Absolute weighted scores.",
+  "results_path": "data/results.json",
+  "scoring": {
+    "mode": "absolute-rubric",
+    "rubricPath": "data/rubric.json",
+    "displayScale": "0-100",
+    "rawScale": "dimension-weighted",
+    "dimensionScale": "0-4 anchored",
+    "formatGate": "removed",
+    "anchors": {
+      "0": 0,
+      "1": 4,
+      "2": 8,
+      "3": 24,
+      "4": 100
+    },
+    "bands": [
+      "Fail",
+      "Weak",
+      "Partial",
+      "Competent",
+      "Strong",
+      "Exemplary"
+    ]
+  }
+}
