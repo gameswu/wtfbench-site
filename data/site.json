@@ -15,7 +15,7 @@
     "references": 8,
     "language": "English"
   },
-  "notice": "Five model runs on 50 tasks. Absolute weighted scores.",
+  "notice": "Six model runs on 50 tasks. Absolute weighted scores.",
   "results_path": "data/results.json",
   "scoring": {
     "mode": "absolute-rubric",
